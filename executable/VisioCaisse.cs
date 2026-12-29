@@ -151,10 +151,19 @@ static class Moteur
     {
         string p = Path.Combine(ancienne, "env\\Lib\\site-packages"), v = VersionTorch(p), ici = VersionTorch(Path.Combine(Dossier, "Lib\\site-packages"));
         if (!CarteNvidia || NvidiaPret || !v.Contains("+cu") || v.Split('+')[0] != ici.Split('+')[0]) return false;
-        List<string> l = Directory.GetDirectories(p).Where(d => Regex.IsMatch(Path.GetFileName(d), "^(torch|torchvision|torchgen|functorch)(-|$)")).ToList(); string tmp = Nvidia + ".tmp"; Effacer(tmp); Effacer(Nvidia); long total = l.Sum(d => Copie.Taille(d)), fait = 0;
+        List<string> l = Directory.GetDirectories(p).Where(d => Regex.IsMatch(Path.GetFileName(d), "^(torch|torchvision|torchgen|functorch|cuda|nvidia|cuda_[a-z0-9_]+|nvidia_[a-z0-9_]+)(-|$)")).ToList(); string tmp = Nvidia + ".tmp"; Effacer(tmp); Effacer(Nvidia); long total = l.Sum(d => Copie.Taille(d)), fait = 0;
         if (new DriveInfo(Path.GetPathRoot(Lieux.Local)).AvailableFreeSpace < total + 3000000000L) return false;
         foreach (string d in l) Copie.Dossier(d, Path.Combine(tmp, Path.GetFileName(d)), true, delegate(long n) { fait += n; dire("Reprise des outils de la carte NVIDIA", (double)fait / Math.Max(1, total)); });
         return Nvidia_fini(tmp);
+    }
+
+    /// <summary>Une station déjà reprise, mais sans ses outils NVIDIA : essayer encore, une seule fois par version.</summary>
+    public static void RattraperNvidia(Action<string, double> dire)
+    {
+        if (!CarteNvidia || NvidiaPret || File.Exists(Nvidia + ".non.txt")) return;
+        string a = Ancienne.Reprise(); if (a == "") return;
+        bool bon = false; try { bon = ReprendreNvidia(a, dire); } catch (Exception) { }  // sans eux, la station marche sur le processeur
+        if (!bon) try { File.WriteAllText(Nvidia + ".non.txt", DateTime.Now.ToString("s")); } catch (Exception) { }
     }
 
     public static bool TelechargerNvidia(Action<string, double> dire)
@@ -165,9 +174,16 @@ static class Moteur
         return Nvidia_fini(tmp);
     }
 
+    /// <summary>Les dossiers où sont les bibliothèques NVIDIA : PyTorch les cherche dans le chemin de Windows.</summary>
+    public static string CheminNvidia(string dossier)
+    {
+        string d = Path.Combine(dossier, "nvidia"); if (!Directory.Exists(d)) return "";
+        return string.Concat(Directory.GetFiles(d, "*.dll", SearchOption.AllDirectories).Select(f => Path.GetDirectoryName(f)).Distinct().Select(x => x + ";").ToArray());
+    }
+
     static bool Nvidia_fini(string tmp)
     {
-        string r; bool bon = Executer(Python, "-X utf8 -c \"import sys; sys.path.insert(0, r'" + tmp + "'); import torch, torchvision; print('cuda' if torch.cuda.is_available() else 'non')\"", 240, out r) == 0 && r.Contains("cuda");
+        string r; bool bon = Executer(Python, "-X utf8 -c \"import os, sys; os.environ['PATH'] = r'" + CheminNvidia(tmp) + "' + os.environ['PATH']; sys.path.insert(0, r'" + tmp + "'); import torch, torchvision; print('cuda' if torch.cuda.is_available() else 'non')\"", 240, out r) == 0 && r.Contains("cuda");
         if (!bon) { File.AppendAllText(Lieux.Journal, "\r\n[nvidia] " + r + "\r\n"); Effacer(tmp); return false; }
         for (int k = 0; ; k++) { try { Directory.Move(tmp, Nvidia); break; } catch (IOException) { if (k > 20) return false; Thread.Sleep(500); } }
         File.WriteAllText(Path.Combine(Nvidia, "pret.txt"), DateTime.Now.ToString("s")); return true;
@@ -203,6 +219,12 @@ static class Ancienne
             string c = Raccourci.Cible(Path.Combine(Lieux.Bureau, "VisioCaisse.lnk")); if (c != "") { string d = Path.GetDirectoryName(c); l.Add(d); l.Add(Path.Combine(d, "station")); l.Add(Path.Combine(d, "mes-donnees")); }
         }
         return l.FirstOrDefault(Bonne) ?? "";
+    }
+    /// <summary>Le dossier de l'ancienne station, si elle a été reprise.</summary>
+    public static string Reprise()
+    {
+        if (Lieux.Essai != "") return Environment.GetEnvironmentVariable("VISIOCAISSE_REPRISE") ?? "";
+        try { using (Microsoft.Win32.RegistryKey k = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(CLE)) return k == null ? "" : k.GetValue("reprise") as string ?? ""; } catch (Exception) { return ""; }
     }
     public static void Retenir() { if (Lieux.Essai == "") try { using (Microsoft.Win32.RegistryKey k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(CLE)) k.SetValue("donnees", Lieux.Donnees); } catch (Exception) { } }
 
@@ -286,12 +308,14 @@ class Station
             if (journal == null) journal = new StreamWriter(new FileStream(Lieux.Journal, FileMode.Append, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete), new UTF8Encoding(false)) { AutoFlush = true };
             ProcessStartInfo i = new ProcessStartInfo(Moteur.Python, "-X utf8 -u main.py --sans-navigateur --lanceur") { WorkingDirectory = Lieux.Station, UseShellExecute = false, CreateNoWindow = true, RedirectStandardInput = true, RedirectStandardOutput = true, RedirectStandardError = true, StandardOutputEncoding = Encoding.UTF8, StandardErrorEncoding = Encoding.UTF8 };
             i.EnvironmentVariables["STATION_DOSSIER"] = Lieux.Donnees; i.EnvironmentVariables["PYTHONNOUSERSITE"] = "1"; i.EnvironmentVariables.Remove("PYTHONHOME"); i.EnvironmentVariables.Remove("PYTHONPATH"); i.EnvironmentVariables.Remove("STATION_PORT");
-            if (Port != PortEcrit()) i.EnvironmentVariables["STATION_PORT"] = Port.ToString(); if (Moteur.NvidiaPret) i.EnvironmentVariables["PYTHONPATH"] = Moteur.Nvidia;
+            if (Port != PortEcrit()) i.EnvironmentVariables["STATION_PORT"] = Port.ToString(); if (Moteur.NvidiaPret) { i.EnvironmentVariables["PYTHONPATH"] = Moteur.Nvidia; i.EnvironmentVariables["PATH"] = Moteur.CheminNvidia(Moteur.Nvidia) + i.EnvironmentVariables["PATH"]; }
             Ecrire("[" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "] démarrage, port " + Port); p = new Process { StartInfo = i };
             DataReceivedEventHandler lire = delegate(object s, DataReceivedEventArgs e) { if (e.Data != null) Ecrire(e.Data); }; p.OutputDataReceived += lire; p.ErrorDataReceived += lire;
             p.Start(); Lien.Tenir(p); p.BeginOutputReadLine(); p.BeginErrorReadLine(); Voulue = true;
         }
     }
+    /// <summary>Une ligne datée dans le journal : savoir plus tard qui a arrêté la station.</summary>
+    public void Noter(string t) { if (journal != null) Ecrire("[" + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "] " + t); }
     void Ecrire(string t) { try { lock (journal) journal.WriteLine(t); } catch (Exception) { } }
 
     /// <summary>Rend vrai s'il faut la relancer, faux si elle tombe trop souvent.</summary>
@@ -364,6 +388,7 @@ class Fenetre : Form
                 }
             }
             if (!File.Exists(Lieux.Config)) Donnees();
+            DateTime vu = DateTime.Now; Moteur.RattraperNvidia(delegate(string e, double p) { if ((DateTime.Now - vu).TotalMilliseconds > 90) { vu = DateTime.Now; Dire("Carte NVIDIA", e, p); } });
             Ancienne.Retenir(); if (!File.Exists(Path.Combine(Lieux.Bureau, "VisioCaisse.lnk")) || Raccourci.Cible(Path.Combine(Lieux.Bureau, "VisioCaisse.lnk")) != Lieux.Exe) Raccourci.Poser(Lieux.Bureau, "");
             station.ChoisirPort(); Allumer(!discret);
         });
@@ -400,14 +425,14 @@ class Fenetre : Form
     {
         if (Lieux.Essai != "") Essayer();
         if (occupe || !station.Voulue || station.Vivante) return;
-        prete = false; Etat(); if (!station.Relancer()) { station.Voulue = false; station.Oublier(); Dire("La station s'est arrêtée plusieurs fois", "Cliquer sur Démarrer, ou voir le journal dans « Plus »", -1); Etat(); return; }
+        station.Noter("la station est tombée toute seule"); prete = false; Etat(); if (!station.Relancer()) { station.Voulue = false; station.Oublier(); Dire("La station s'est arrêtée plusieurs fois", "Cliquer sur Démarrer, ou voir le journal dans « Plus »", -1); Etat(); return; }
         Faire(delegate { station.ChoisirPort(); Allumer(false); });  // elle est tombée : la relancer seule
     }
 
     void Arreter()
     {
         if (Lieux.Essai == "" && MessageBox.Show(this, "Arrêter la station ? La recherche des défauts et l'enregistrement s'arrêtent.", "VisioCaisse", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
-        prete = false; station.Voulue = false; ouvrir.Enabled = ecran.Enabled = arreter.Enabled = false; Faire(delegate { Dire("Arrêt de la station", "Fin des vidéos en cours", -1); station.Arreter(); Dire("La station est arrêtée", "", 0); occupe = false; Etat(); });
+        station.Noter("arrêt : bouton Arrêter"); prete = false; station.Voulue = false; ouvrir.Enabled = ecran.Enabled = arreter.Enabled = false; Faire(delegate { Dire("Arrêt de la station", "Fin des vidéos en cours", -1); station.Arreter(); Dire("La station est arrêtée", "", 0); occupe = false; Etat(); });
     }
 
     void Ouvrir(string page)
@@ -451,7 +476,7 @@ class Fenetre : Form
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
         if (!quitter && e.CloseReason == CloseReason.UserClosing && station.Vivante) { e.Cancel = true; Hide(); if (!dit) { dit = true; pres.ShowBalloonTip(5000, "VisioCaisse continue", "La station tourne toujours. Pour l'arrêter : clic droit ici, « Arrêter et quitter ».", ToolTipIcon.Info); } return; }
-        veille.Stop(); pres.Visible = false; station.Arreter(); base.OnFormClosing(e);
+        station.Noter("fermeture : " + (quitter ? "Arrêter et quitter" : e.CloseReason == CloseReason.WindowsShutDown ? "Windows s'arrête" : e.CloseReason.ToString())); veille.Stop(); pres.Visible = false; station.Arreter(); base.OnFormClosing(e);
     }
 
     protected override void OnPaint(PaintEventArgs e)

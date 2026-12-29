@@ -10,6 +10,8 @@ Par **Reda Ouzidane**
 
 [Modèle 3D](#la-station-en-3d) · [Ce qu'elle fait](#ce-que-fait-la-station) · [La logique](#la-logique) · [Les maths](#les-maths) · [Résultats](#résultats-mesurés) · [Matériel](#matériel-conseillé) · [Installation](#installation)
 
+**[Présentation en PDF](docs/VisioCaisse-presentation.pdf)** : l'essentiel en 14 diapositives
+
 **[Dossier technique en PDF](docs/VisioCaisse-dossier-technique.pdf)** : le système, la machine, l'IA, les maths et les preuves, en 17 pages
 
 </div>
@@ -6305,7 +6307,13 @@ bash installer.sh
 
 ### L'exécutable
 
-`VisioCaisse.exe` installe tout en un seul double-clic, sans internet et sans droits d'administrateur. Son code source est dans [`executable/`](executable/). Le paquet complet pèse environ 540 Mo : il est trop lourd pour ce dépôt.
+**[Télécharger VisioCaisse pour Windows](https://github.com/REDAOUZIDANE/ML-Detcting/releases/latest)** (540 Mo). Il s'installe sans internet et sans droits d'administrateur.
+
+1. Clic droit sur le ZIP, puis **Extraire tout**.
+2. Double-cliquer sur `VisioCaisse.exe`.
+
+Il n'est pas signé. Si Windows affiche un avertissement : **Informations complémentaires**, puis **Exécuter quand même**. Son code source est dans [`executable/`](executable/).
+
 
 ---
 
@@ -6332,7 +6340,7 @@ station/              le programme
   tests/              les tests automatiques
 executable/           VisioCaisse.exe : son code source
 visuel-3d/            la voiture en 3D : son code (GLSL)
-docs/                 le dossier technique (PDF et source LaTeX), les images de cette page
+docs/                 la présentation et le dossier technique (PDF et sources LaTeX), les images de cette page
 ```
 
 Lancer les tests : `cd station`, puis `python -m unittest discover -s tests -t .`

@@ -1,0 +1,154 @@
+% VisioCaisse, présentation. Compiler avec : xelatex Presentation.tex (deux fois)
+\documentclass{article}
+\usepackage[paperwidth=338.67mm,paperheight=190.5mm,margin=0mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{barlow}[Path=../police/,Extension=.ttf,UprightFont=*-400,BoldFont=*-600]
+\newfontfamily\titre{barlow-condensed}[Path=../police/,Extension=.ttf,UprightFont=*-600,BoldFont=*-700,Ligatures=TeX]
+\newfontfamily\moyen{barlow}[Path=../police/,Extension=.ttf,UprightFont=*-500,BoldFont=*-600,Ligatures=TeX]
+\usepackage[french]{babel}
+\usepackage{amsmath,graphicx,array,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{marine}{HTML}{1B2A5E}\definecolor{bleu}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}\definecolor{rouge}{HTML}{D21F2F}\definecolor{encre}{HTML}{14202E}\definecolor{doux}{HTML}{55636F}\definecolor{trait}{HTML}{D9DFE7}\definecolor{fond}{HTML}{F3F6FA}\definecolor{jaune}{HTML}{E9B400}\definecolor{nuit}{HTML}{06070D}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={VisioCaisse, présentation},pdfauthor={Reda Ouzidane},pdfsubject={Contrôle automatique des défauts de carrosserie},pdflang={fr},pdfpagemode=UseNone,pdfpagelayout=SinglePage,pdffitwindow=true}
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\topskip}{0pt}\raggedright\hyphenpenalty=10000\exhyphenpenalty=10000
+\newcommand{\T}[3]{{\fontsize{#1}{#2}\selectfont #3\par}}
+\newcommand{\ecart}{\vspace{1.4mm}}
+\newcounter{dia}
+\newenvironment{diapo}[1][encre]{\clearpage\stepcounter{dia}\null\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm,every node/.style={inner sep=0pt,outer sep=0pt},text=#1]}{\end{tikzpicture}}
+% \bloc{x}{y}{largeur}{texte}
+\newcommand{\bloc}[4]{\node[anchor=north west,text width=#3mm,align=left] at (#1,#2) {#4};}
+\newcommand{\tete}[1]{\fill[rouge] (20,17) rectangle ++(15,.9);\bloc{20}{22.5}{298}{\titre\bfseries\color{marine}\T{35}{39}{\spaceskip=.27em\relax #1}}\pied{doux}}
+\newcommand{\pied}[1]{\node[anchor=base west,text=#1] at (20,182) {\T{11}{13}{VisioCaisse\quad Reda Ouzidane}};\node[anchor=base east,text=#1] at (318.67,182) {\T{11}{13}{\thedia}};}
+\newcommand{\image}[5]{\begin{scope}\clip (#1,#2) rectangle ++(#3,#4);\node at ({#1+#3/2},{#2+#4/2}) {#5};\end{scope}}
+\newcommand{\point}[5]{\bloc{#1}{#2}{#3}{{\moyen\bfseries\color{marine}\T{20}{24}{\strut #4}}{\color{doux}\T{16}{21.5}{#5}}}}
+\newcommand{\legende}[4]{\bloc{#1}{#2}{#3}{\color{doux}\T{12.5}{16}{#4}}}
+\tikzset{fl/.style={-{Stealth[length=3.4mm,width=2.8mm]},line width=1.1pt,draw=marine}}
+\begin{document}
+% ------------------------------------------------------------------ 1
+\begin{diapo}[white]
+\node at (current page.center) {\includegraphics[width=338.67mm]{images/couverture.jpg}};
+\bloc{244}{46}{90}{\titre\bfseries\T{50}{52}{\spaceskip=.27em\relax VisioCaisse}}
+\bloc{244}{69}{76}{\moyen\T{19}{26}{Une station qui voit les défauts de carrosserie}}
+\bloc{244}{156}{76}{\moyen\T{17}{22}{Reda Ouzidane}\ecart {\color{white!75!nuit}\T{14}{18}{29 décembre 2026}}}
+\end{diapo}
+% ------------------------------------------------------------------ 2
+\begin{diapo}
+\image{0}{0}{168}{190.5}{\includegraphics[height=196mm,trim=60 0 420 0,clip]{images/rayure.jpg}}
+\fill[rouge] (188,17) rectangle ++(15,.9);
+\bloc{188}{22.5}{134}{\titre\bfseries\color{marine}\T{35}{39}{\spaceskip=.27em\relax Un petit défaut\newline est facile à manquer}}
+\point{188}{66}{130}{Il est fin}{Une micro-rayure peut faire moins d'un millimètre de large.}
+\point{188}{99}{130}{Il se cache}{Le reflet d'une lampe lui ressemble, et peut le couvrir.}
+\point{188}{132}{130}{Il se discute}{Sans photo, on ne peut plus revoir le contrôle une heure après.}
+\node[anchor=base west,text=doux] at (188,182) {\T{11}{13}{VisioCaisse\quad Reda Ouzidane}};\node[anchor=base east,text=doux] at (318.67,182) {\T{11}{13}{\thedia}};
+\end{diapo}
+% ------------------------------------------------------------------ 3
+\begin{diapo}
+\tete{La station trouve le défaut, l'entoure et garde la photo}
+\node[anchor=north west] at (20,46) {\includegraphics[width=206mm]{images/direct.png}};
+\legende{20}{165}{206}{La page Direct pendant la vidéo d'essai : la vraie IA sur des photos publiques.}
+\foreach \y/\a/\b in {46/{6}/{sortes de défauts : rayure, éclat, bosse, fissure, coulure, tache},87/{0,2 s}/{pour une image Full HD avec une carte graphique, 0,6 s sans carte},128/{1 photo}/{par défaut, rangée sous le numéro du véhicule}} {\bloc{242}{\y}{78}{{\titre\bfseries\color{marine}\T{38}{40}{\spaceskip=.27em\relax \a}}\ecart {\color{doux}\T{15}{20}{\b}}}}
+\end{diapo}
+% ------------------------------------------------------------------ 4
+\begin{diapo}
+\tete{De la caméra à la preuve, sans internet}
+\draw[line width=1.6pt,trait] (28,72)--(276,72);
+\foreach \x/\n/\a/\b in {20/1/{Caméras}/{USB, industrielles, réseau ou téléphone. La station les trouve toute seule.},82/2/{Image}/{Elle vérifie que l'image est nette et assez claire. Sinon, elle donne un conseil.},144/3/{IA}/{Elle cherche les défauts, du plus grand au plus petit.},206/4/{Suivi}/{Un défaut garde son carré quand la pièce bouge. Un reflet est écarté.},268/5/{Preuve}/{Photo, son discret, rapport, et message au système de l'usine.}} {\fill[marine] ({\x+8},72) circle (8);\node[text=white] at ({\x+8},72) {\titre\bfseries\T{25}{25}{\spaceskip=.27em\relax \n}};\bloc{\x}{88}{53}{{\moyen\bfseries\color{marine}\T{22}{26}{\strut \a}}{\color{doux}\T{16}{22}{\b}}}}
+\draw[trait,line width=.8pt] (20,150)--(318.67,150);\bloc{20}{157}{298}{\T{19}{25}{Tout reste sur l'ordinateur de l'atelier : \textbf{aucune image ne part sur internet.}}}
+\end{diapo}
+% ------------------------------------------------------------------ 5
+\begin{diapo}
+\tete{L'IA regarde quatre fois la même image}
+\foreach \x/\f/\a/\b in {20/regard-1/{L'ensemble}/{Pour les grands défauts.},96/regard-1/{Des carreaux}/{Pleine taille, avec un bord commun : rien ne tombe entre deux.},172/regard-3/{Deux fois plus grand}/{Pour les petits défauts, invisibles de loin.},248/regard-4/{Les points isolés}/{Un petit réseau spécial, pour quelques pixels.}} {\node[anchor=north west] at (\x,54) {\includegraphics[width=70mm]{images/\f.jpg}};\bloc{\x}{107}{68}{{\moyen\bfseries\color{marine}\T{19}{23}{\strut \a}}{\color{doux}\T{15.5}{21}{\b}}}}
+\foreach \x in {96,118.7,141.3} \foreach \y in {54,76.6} \draw[white,line width=1.3pt] ({\x+.6},{\y+.6}) rectangle ++(23.5,22.9);
+\bloc{20}{153}{298}{\T{17}{23}{Chaque doute est ensuite découpé, agrandi et montré \textbf{seul} à l'IA, comme un inspecteur qui s'approche.}}
+\legende{20}{170}{298}{Photos : Car Parts and Car Damages, licence MIT ; N. Jia et al., 2025, CC BY 4.0, recadrée.}
+\end{diapo}
+% ------------------------------------------------------------------ 6
+\begin{diapo}
+\tete{Un défaut suit la pièce, un reflet glisse dessus}
+\foreach \X/\t/\c in {24/{Vrai défaut}/rouge,184/{Reflet}/orange} {\begin{scope}[shift={(\X,60)}]
+\fill[marine!7,draw=marine!45,dashed,line width=.9pt,rounded corners=3mm] (0,16) rectangle (84,60);\fill[marine!15,draw=marine,line width=1.2pt,rounded corners=3mm] (42,4) rectangle (126,48);
+\foreach \a/\b in {11/24,72/26,10/52,73/52} {\fill[marine!40] (\a,\b) circle (1.1);\fill[marine] ({\a+42},{\b-12}) circle (1.4);}
+\bloc{42}{-9}{84}{\moyen\bfseries\color{\c!85!black}\T{20}{24}{\t}}\end{scope}}
+\fill[rouge!35] (62,98) circle (2.6);\fill[rouge] (104,86) circle (3);\draw[fl,draw=rouge] (66,96.9)--(100,87.1);
+\fill[orange!40] (222,98) circle (2.6);\fill[orange] (229,96) circle (3);\draw[orange!80!black,dashed,line width=1.1pt] (264,86) circle (3);\draw[{Stealth[length=3mm]}-{Stealth[length=3mm]},orange!80!black,line width=1.1pt] (233.5,94.8)--(260,87.2);
+\bloc{24}{130}{136}{\T{16.5}{22}{La pièce avance, le défaut avance avec elle :\newline \textbf{il est confirmé.}}}
+\bloc{184}{130}{136}{\T{16.5}{22}{La lampe ne bouge pas, le reflet reste en arrière :\newline \textbf{il est écarté.}}}
+\bloc{24}{155}{296}{\color{doux}\T{15}{20}{La station mesure le mouvement de la pièce avec des repères autour du défaut, puis compare la place attendue et la place vue.}}
+\end{diapo}
+% ------------------------------------------------------------------ 7
+\begin{diapo}[white]
+\fill[nuit] (current page.north west) rectangle (current page.south east);
+\fill[rouge] (20,17) rectangle ++(15,.9);\bloc{20}{22.5}{298}{\titre\bfseries\T{35}{39}{\spaceskip=.27em\relax Sous l'ultraviolet, les rayures pâles ressortent}}\pied{white!65!nuit}
+\foreach \x/\f/\a/\b in {20/uv-1/{Lumière blanche}/{Deux rayures sur une plaque laquée.},122/uv-2/{Sous la lampe UV}/{L'image brute est sombre et bruitée.},224/uv-3/{Image révélée}/{La station enlève le fond et le bruit, puis monte le contraste.}} {\node[anchor=north west] at (\x,50) {\includegraphics[width=94.6mm]{images/\f.jpg}};\bloc{\x}{125}{92}{{\moyen\bfseries\T{20}{24}{\strut \a}}{\color{white!75!nuit}\T{15.5}{21}{\b}}}}
+\bloc{20}{160}{298}{\color{white!65!nuit}\T{13.5}{18}{La lampe UV de cet exemple est imitée par calcul. Il reste à faire l'essai avec une vraie lampe de 365 nm.}}
+\end{diapo}
+% ------------------------------------------------------------------ 8
+\begin{diapo}
+\tete{88 \% des petits défauts trouvés sur des panneaux jamais vus}
+\foreach \y/\n/\p/\q/\v/\c in {58/{Panneaux laqués}/88.5/88/{138 sur 156}/bleu,78/{Rayures sur téléphones}/80.5/80/{99 sur 123}/bleu!55,98/{Tôles abîmées}/71.3/71/{67 sur 94}/bleu!55,118/{Voitures abîmées}/54.4/54/{689 sur 1 266}/bleu!55,138/{Avions}/48.9/49/{23 sur 47}/bleu!55} {\node[anchor=east] at (76,{\y+5}) {\T{16}{18}{\n}};\fill[\c] (80,\y) rectangle ++({1.12*\p},10);\node[anchor=west] at ({80+1.12*\p+3},{\y+5}) {\moyen\bfseries\fontsize{19}{20}\selectfont \q\,\%\ \ \normalfont\color{doux}\fontsize{14}{16}\selectfont \v};}
+\draw[trait,line width=1pt] (80,53)--(80,153);
+\point{242}{58}{78}{1 seul carré en trop}{sur les 64 photos de panneaux.}
+\point{242}{92}{78}{Photos jamais apprises}{Elles n'ont pas servi non plus à régler l'IA.}
+\point{242}{126}{78}{À améliorer}{Sur les voitures très abîmées, presque un défaut sur deux est encore manqué.}
+\legende{20}{162}{210}{Part des défauts notés sur les photos que l'IA a trouvés. Les panneaux laqués sont en bois : il reste à mesurer sur des tôles peintes de l'usine.}
+\end{diapo}
+% ------------------------------------------------------------------ 9
+\begin{diapo}
+\tete{Sur de vraies photos : ce qu'elle trouve, ce qu'elle manque}
+\foreach \x/\k in {20/1,120.7/3,221.4/4} \node[anchor=north west] at (\x,46) {\includegraphics[width=97.2mm]{images/voiture-\k.jpg}};
+\foreach \x/\k in {20/1,75.5/2,131/3,186.5/4} \node[anchor=north west] at (\x,111) {\includegraphics[width=52mm]{images/plaque-\k.jpg}};
+\draw[rouge,line width=2pt] (250,113) rectangle ++(9,7);\bloc{264}{113}{56}{\T{15.5}{20}{\textbf{Rouge} : trouvé}}
+\draw[jaune,line width=2pt] (250,126) rectangle ++(9,7);\bloc{264}{126}{56}{\T{15.5}{20}{\textbf{Jaune} : manqué}}
+\bloc{250}{140}{70}{\color{doux}\T{13.5}{18}{En haut à droite, un échec complet : l'IA n'a rien vu sur ce pare-chocs.}}
+\legende{20}{167}{298}{Photos jamais apprises. Voitures : Car Parts and Car Damages, licence MIT. Panneaux : N. Jia et al., 2025, licence CC BY 4.0, recadrés et annotés.}
+\end{diapo}
+% ------------------------------------------------------------------ 10
+\begin{diapo}
+\tete{Six caméras pour voir toute la voiture}
+\fill[fond,rounded corners=2mm] (20,48) rectangle (180,150);
+\foreach \x in {52,83,114,145} \draw[orange!60,line width=4pt] (\x,53)--(\x,145);
+\fill[marine!14,draw=marine,line width=1.3pt,rounded corners=4mm] (67,85) rectangle (131,113);
+\draw[marine,line width=1pt,rounded corners=2mm,fill=white] (87,88.3) rectangle (123,109.7);
+\foreach \y/\s in {59/1,139/-1} {\fill[bleu!22] (99,\y)--(91,{\y+\s*24})--(107,{\y+\s*24})--cycle;\fill[marine] (96,{\y-2.4}) rectangle (102,{\y+2.4});}
+\foreach \y in {94.5,103.5} \node[draw=marine,fill=bleu!22,circle,minimum size=4.4mm,line width=1pt] at (105,\y) {};
+\draw[fl,draw=doux] (64,99)--(30,99);\bloc{25}{104}{25}{\color{doux}\T{13}{16}{sens de\newline la ligne}}
+\legende{20}{155}{160}{Le poste vu de dessus : deux caméras de chaque côté, l'une au-dessus de l'autre, et deux pour le capot et le toit. Estimation à vérifier sur la ligne.}
+\bloc{198}{48}{122}{{\moyen\bfseries\color{marine}\T{21}{25}{Basler ace 2, a2A5328-4gmBAS}}\ecart {\color{doux}\T{15.5}{21}{24,4 mégapixels, noir et blanc, obturateur global, câble réseau jusqu'à 100 m}}}
+\foreach \y/\a/\b in {82/{0,2 mm}/{par pixel, à 1,85 m de la tôle},104/{1 à 1,6 mm}/{plus petit défaut visible},126/{2 478 €}/{HT, caméra et objectif},148/{14 868 €}/{HT, les six points de vue}} {\draw[trait,line width=.8pt] (198,{\y-3.5})--(318.67,{\y-3.5});\node[anchor=base west] at (198,{\y+8}) {\titre\bfseries\color{marine}\T{27}{29}{\spaceskip=.27em\relax \a}};\node[anchor=base west,text=doux] at (247,{\y+8}) {\T{15}{18}{\b}};}
+\legende{198}{166}{122}{Prix publics de décembre 2026, sans la lumière ni l'ordinateur.}
+\end{diapo}
+% ------------------------------------------------------------------ 11
+\begin{diapo}
+\tete{Un écran clair pour l'atelier, un seul fichier à ouvrir}
+\node[anchor=north west] at (20,46) {\includegraphics[width=206mm]{images/ecran.png}};
+\legende{20}{165}{206}{Le grand écran de l'atelier pendant la vidéo d'essai, avec le dernier défaut agrandi.}
+\point{242}{46}{78}{Installation simple}{VisioCaisse.exe installe tout, sans internet et sans droits d'administrateur.}
+\point{242}{88}{78}{Un PC normal suffit}{Une carte graphique accélère la recherche. Elle n'est pas nécessaire.}
+\point{242}{130}{78}{Tout est gardé}{Historique par véhicule, statistiques, rapport à imprimer.}
+\end{diapo}
+% ------------------------------------------------------------------ 12
+\begin{diapo}
+\tete{Ce qu'il reste à prouver}
+\foreach \y/\a/\b/\c in {62/{Tôles de l'usine}/{14 photos de l'atelier seulement}/{300 photos de la ligne, défauts entourés},87/{Voitures très abîmées}/{54 \% des défauts trouvés}/{Entraîner l'IA avec ces photos},112/{Ultraviolet}/{Essayé sur des images imitées}/{Une vraie lampe de 365 nm},137/{Caméra conseillée}/{Essayée avec l'émulateur de Basler}/{Un essai avec la vraie caméra}} {\draw[trait,line width=.8pt] (20,\y)--(318.67,\y);\bloc{20}{\y+6}{80}{\moyen\bfseries\color{marine}\T{18.5}{23}{\a}}\bloc{108}{\y+6.4}{95}{\T{16.5}{22}{\b}}\bloc{212}{\y+6.4}{106}{\T{16.5}{22}{\c}}}
+\bloc{108}{51}{95}{\color{doux}\T{14}{17}{Aujourd'hui}}\bloc{212}{51}{106}{\color{doux}\T{14}{17}{Ce qu'il faut}}\draw[trait,line width=.8pt] (20,162)--(318.67,162);
+\bloc{20}{167}{298}{\T{15.5}{20}{La station aide l'inspecteur, \textbf{elle ne le remplace pas.}}}
+\end{diapo}
+% ------------------------------------------------------------------ 13
+\begin{diapo}
+\tete{La suite : une caméra, une lumière, 300 photos}
+\draw[line width=1.6pt,trait] (28,66)--(276,66);
+\foreach \x/\n/\a/\b in {20/1/{Un point de vue}/{Brancher la caméra et la lumière, régler la distance.},82/2/{300 photos}/{Entourer les défauts de la ligne, entraîner l'IA, refaire l'examen.},144/3/{Deux semaines}/{Comparer les réponses de la station et de l'inspecteur.},206/4/{Corrections}/{Chaque erreur corrigée devient une leçon pour l'IA.},268/5/{Six points}/{Couvrir toute la voiture, relier la station à l'usine.}} {\fill[marine] ({\x+8},66) circle (8);\node[text=white] at ({\x+8},66) {\titre\bfseries\T{25}{25}{\spaceskip=.27em\relax \n}};\bloc{\x}{81}{53}{{\moyen\bfseries\color{marine}\T{20}{24}{\strut \a}}{\color{doux}\T{15.5}{21}{\b}}}}
+\fill[marine] (20,134) rectangle (318.67,169);
+\node[anchor=west,text=white] at (31,151.5) {\moyen\T{17}{22}{Décision demandée}};
+\node[anchor=west,text width=208mm,align=left,text=white] at (100,151.5) {\moyen\bfseries\T{21}{29}{Un point de vue d'essai sur la ligne : 2 478 € HT\newline pour la caméra et l'objectif, plus la lumière}};
+\end{diapo}
+% ------------------------------------------------------------------ 14
+\begin{diapo}[white]
+\node at (current page.center) {\includegraphics[width=338.67mm]{images/fin.jpg}};
+\bloc{262}{46}{70}{\titre\bfseries\T{50}{52}{\spaceskip=.27em\relax Merci}}
+\bloc{262}{69}{70}{\moyen\T{18}{24}{Reda Ouzidane}\ecart {\T{14}{19}{\href{https://github.com/REDAOUZIDANE/ML-Detcting}{github.com/REDAOUZIDANE/\newline ML-Detcting}}}}
+\bloc{262}{155}{62}{\color{white!72!nuit}\T{11}{14.5}{Voiture : image de synthèse, inspirée du Fiat Grizzly. Ce projet n'est pas un produit officiel de Fiat ni de Stellantis.}}
+\end{diapo}
+\end{document}

@@ -1,0 +1,425 @@
+% VisioCaisse, dossier technique. Compiler avec : xelatex VisioCaisse.tex (deux fois)
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=27mm,bottom=24mm,left=23mm,right=23mm,headheight=16pt]{geometry}
+\usepackage{fontspec}
+\setmainfont{barlow}[Path=police/,Extension=.ttf,UprightFont=*-400,BoldFont=*-600,ItalicFont=*-400,ItalicFeatures={FakeSlant=0.18},BoldItalicFont=*-600,BoldItalicFeatures={FakeSlant=0.18}]
+\newfontfamily\titre{barlow-condensed}[Path=police/,Extension=.ttf,UprightFont=*-600,BoldFont=*-700,Ligatures=TeX]
+\newfontfamily\moyen{barlow}[Path=police/,Extension=.ttf,UprightFont=*-500,BoldFont=*-600,Ligatures=TeX]
+\usepackage[french]{babel}
+\frenchsetup{StandardLists=true}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype,graphicx,booktabs,tabularx,array,enumitem,caption,float,multicol}
+\usepackage[table]{xcolor}
+\usepackage{siunitx}
+\sisetup{locale=FR,group-minimum-digits=4,per-mode=symbol,mode=text}
+\usepackage{tikz,pgfplots}
+\pgfplotsset{compat=1.18,every tick label/.append style={/pgf/number format/assume math mode}}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit,backgrounds}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec,fancyhdr,eso-pic}
+\definecolor{marine}{HTML}{1B2A5E}\definecolor{bleu}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}\definecolor{vert}{HTML}{00B894}
+\definecolor{rouge}{HTML}{D21F2F}\definecolor{encre}{HTML}{14202E}\definecolor{doux}{HTML}{5A6878}\definecolor{trait}{HTML}{D9DFE7}\definecolor{fond}{HTML}{F3F6FA}\definecolor{violet}{HTML}{6A2BD9}\definecolor{jaune}{HTML}{E9B400}\definecolor{nuit}{HTML}{020206}
+\color{encre}
+\usepackage[unicode,colorlinks,allcolors=bleu!80!black]{hyperref}
+\hypersetup{pdftitle={VisioCaisse, dossier technique},pdfauthor={Reda Ouzidane},pdfsubject={Contrôle automatique des défauts de carrosserie},pdflang={fr}}
+\titleformat{\section}{\titre\bfseries\fontsize{25}{28}\selectfont\color{marine}}{\thesection}{.55em}{}[\vspace{2pt}{\color{rouge}\hrule height 2pt width 46pt}]
+\titleformat{\subsection}{\titre\fontsize{15.5}{18}\selectfont\color{marine}}{\thesubsection}{.5em}{}
+\titlespacing*{\section}{0pt}{0pt}{16pt}\titlespacing*{\subsection}{0pt}{16pt}{6pt}
+\newcommand{\chapitre}[1]{\clearpage\section{#1}}
+\emergencystretch=2.5em\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt}\setlist{nosep,leftmargin=1.3em,itemsep=3pt}
+\captionsetup{font={small},labelfont={bf,color=marine},textfont={color=doux},labelsep=period,skip=7pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\moyen\color{doux}VisioCaisse}\fancyhead[R]{\small\color{doux}\nouppercase{\leftmark}}\fancyfoot[L]{\small\color{doux}Reda Ouzidane}\fancyfoot[R]{\small\color{doux}\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\newtcolorbox{cle}[1][]{enhanced,colback=fond,colframe=fond,borderline west={3pt}{0pt}{marine},arc=0pt,left=12pt,right=10pt,top=8pt,bottom=8pt,before skip=11pt,after skip=11pt,#1}
+\newtcolorbox{formule}{enhanced,colback=white,colframe=trait,boxrule=.7pt,arc=3pt,left=10pt,right=10pt,top=1pt,bottom=7pt,before={\par\nobreak\vskip6pt\nobreak\noindent},after skip=9pt}
+\newtcolorbox{exemple}{enhanced,colback=fond,colframe=fond,arc=3pt,left=11pt,right=11pt,top=7pt,bottom=7pt,before skip=9pt,after skip=11pt,fontupper=\small,before upper={{\moyen\color{marine}Exemple.}\ }}
+\newcommand{\chiffre}[2]{\begin{minipage}[t]{.23\linewidth}\raggedright{\titre\bfseries\fontsize{27}{28}\selectfont\color{marine}#1}\par\vspace{3pt}{\small\color{doux}#2}\end{minipage}}
+\newcommand{\fichier}[1]{{\small\color{doux}\texttt{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\arrayrulecolor{trait}\renewcommand{\arraystretch}{1.28}
+\tikzset{boite/.style={draw=marine,line width=.8pt,rounded corners=2.5pt,fill=white,align=center,inner sep=6pt,font=\small},plein/.style={boite,fill=marine,text=white},alerte/.style={boite,draw=rouge,fill=rouge,text=white},choix/.style={boite,draw=marine,fill=fond},fleche/.style={-{Stealth[length=5.5pt]},line width=.8pt,draw=marine!80}}
+\begin{document}
+% ---------------------------------------------------------------- couverture
+\begin{titlepage}
+\AddToShipoutPictureBG*{\AtPageLowerLeft{\begin{tikzpicture}[remember picture,overlay]
+\fill[nuit] (current page.south west) rectangle (current page.north east);
+\node[anchor=north west,inner sep=0] at ($(current page.north west)+(-.6,-8.9)$) {\includegraphics[height=12.6cm]{images/couverture-fondue.jpg}};
+\fill[rouge] ($(current page.north west)+(2.3,-2.75)$) rectangle ++(1.7,.09);
+\end{tikzpicture}}}
+\color{white}
+\vspace*{8mm}
+{\titre\bfseries\fontsize{62}{62}\selectfont VisioCaisse\par}
+\vspace{5mm}
+{\moyen\fontsize{16}{22}\selectfont Une station qui voit les défauts de carrosserie\par}
+\vfill
+{\titre\fontsize{21}{25}\selectfont Dossier technique\par}
+\vspace{2mm}
+{\fontsize{12}{17}\selectfont Le système, la machine, l'intelligence artificielle, les mathématiques et les preuves\par}
+\vspace{11mm}
+{\moyen\fontsize{14}{18}\selectfont Reda Ouzidane\par}
+\vspace{1mm}{\color{white!65!black}29 décembre 2026\par}
+\vspace{6mm}
+\end{titlepage}
+% ---------------------------------------------------------------- sommaire
+{\hypersetup{linkcolor=encre}\setlength{\parskip}{0pt}\renewcommand{\contentsname}{Sommaire}\tableofcontents}
+\thispagestyle{fancy}
+% ---------------------------------------------------------------- 1
+\chapitre{L'essentiel}
+VisioCaisse regarde une carrosserie avec une ou plusieurs caméras. En direct, elle trouve les \textbf{rayures}, les \textbf{éclats}, les \textbf{bosses}, les \textbf{fissures}, les \textbf{coulures} et les \textbf{taches}, et entoure chaque défaut en rouge. Elle prend une photo, la range sous le numéro du véhicule, et prévient l'inspecteur.
+
+\vspace{8pt}
+\chiffre{88\,\%}{des petits défauts trouvés sur des panneaux laqués jamais vus (138 sur 156)}\hfill
+\chiffre{1\,mm}{plus petit défaut visible environ, à \SI{0.2}{mm} par pixel}\hfill
+\chiffre{0,6\,s}{pour une image Full HD, sans carte graphique}\hfill
+\chiffre{6}{sortes de défauts, en lumière blanche ou ultraviolette}
+\vspace{12pt}
+
+\begin{figure}[H]\includegraphics[width=\linewidth]{images/direct.png}\caption{La page Direct pendant la vidéo d'essai. Les carrés rouges viennent de la vraie IA, sur des photos publiques. Le bandeau «~SIMULATION~» s'affiche toujours pendant un essai.}\end{figure}
+
+\begin{cle}
+\textbf{Ce qu'il faut retenir.} Le système marche sur un ordinateur normal, sans internet et sans carte graphique. Il est fort sur les petits défauts de peinture. Sur des photos de voitures très abîmées, il manque encore presque un défaut sur deux : il lui faut maintenant des photos de la vraie ligne.
+\end{cle}
+% ---------------------------------------------------------------- 2
+\chapitre{Le système}
+\subsection{Le chemin d'une image}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=7mm and 8mm]
+\node[plein] (c) {Caméras};
+\node[choix,right=of c] (n) {Nette ?\\Assez claire ?};
+\node[boite,right=of n] (u) {Ultraviolet :\\débruiter, révéler};
+\node[plein,right=of u] (a) {IA :\\quatre regards};
+\node[boite,below=16mm of a] (s) {Suivi : même défaut,\\même carré};
+\node[choix,left=of s] (r) {Un reflet ?};
+\node[alerte,left=of r] (k) {Défaut confirmé};
+\node[boite,left=of k] (d) {Photo, son,\\rapport, usine};
+\node[font=\small,color=doux,below=4mm of n,align=center] (m) {sinon : conseil à l'écran};
+\draw[fleche] (c)--(n);\draw[fleche] (n)--(u);\draw[fleche] (u)--(a);\draw[fleche] (a)--(s);\draw[fleche] (s)--(r);\draw[fleche] (r)--node[above,font=\footnotesize,color=doux]{non}(k);\draw[fleche] (k)--(d);\draw[fleche,draw=doux] (n)--(m);
+\end{tikzpicture}
+\caption{De la caméra à la photo de preuve. Le passage par l'ultraviolet est au choix, pour chaque caméra.}\end{figure}
+
+\subsection{Ce que l'équipe voit}
+\begin{itemize}
+\item \textbf{Direct} : l'image, les carrés rouges, la liste des défauts, les photos prises.
+\item \textbf{Grand écran} : un tableau pour l'atelier, lisible de loin.
+\item \textbf{Défauts et rapports} : l'historique par véhicule, les statistiques, le rapport à imprimer.
+\item \textbf{Réglages} : les caméras, le cadre de recherche, le mode ultraviolet, l'entraînement de l'IA.
+\end{itemize}
+\begin{figure}[H]\includegraphics[width=\linewidth]{images/ecran.png}\caption{Le grand écran de l'atelier pendant la vidéo d'essai, avec le dernier défaut agrandi.}\end{figure}
+
+\subsection{Le programme}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{33mm}L@{}}\toprule
+\textbf{Partie} & \textbf{Rôle}\\\midrule
+Serveur & Python et FastAPI. Tout reste sur l'ordinateur de l'atelier : aucune image ne part sur internet.\\
+Interface & Une page web en React. Elle s'ouvre dans un navigateur, sans rien installer sur les autres postes.\\
+IA & PyTorch pour apprendre, OpenVINO pour aller vite sur un processeur, CUDA si une carte NVIDIA est là.\\
+Images & OpenCV : suivi, ultraviolet, bandes de lumière, mesures.\\
+Preuves & Une base de données SQLite, des photos et des vidéos, une durée de conservation réglable.\\\bottomrule
+\end{tabularx}
+
+\subsection{L'accueil}
+Avant la connexion, un film en trois dimensions montre le travail de la station : la voiture entre dans le tunnel, la caméra s'approche d'un défaut, l'entoure, puis la lumière passe à l'ultraviolet.
+\begin{figure}[H]
+\includegraphics[width=.495\linewidth]{images/rayure.jpg}\hfill\includegraphics[width=.495\linewidth]{images/bosse.jpg}
+
+\vspace{3pt}
+\includegraphics[width=.495\linewidth]{images/uv-large.jpg}\hfill\includegraphics[width=.495\linewidth]{images/uv.jpg}
+\caption{Quatre moments du film d'accueil. Ce sont des images de synthèse, calculées par notre propre programme.}\end{figure}
+% ---------------------------------------------------------------- 3
+\chapitre{La machine}
+\subsection{Le poste de contrôle}
+La voiture avance entre les caméras. À \SI{0.2}{mm} par pixel, une caméra voit environ \SI{1}{m} de large et \SI{0,9}{m} de haut. Il en faut donc \textbf{environ six} : deux de chaque côté, l'une au-dessus de l'autre, et deux pour le capot et le toit. C'est une estimation, à vérifier sur la ligne.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=9mm,y=7.9mm,>={Stealth[length=5pt]}]
+\begin{scope}[on background layer]\fill[fond,rounded corners=3pt] (-6.4,-3.8) rectangle (10.6,3.8);\end{scope}
+\foreach \x in {-3.6,-1.2,1.2,3.6} {\draw[line width=3pt,color=orange!55] (\x,-3.4)--(\x,3.4);}
+\fill[marine!14,draw=marine,line width=.9pt,rounded corners=9pt] (-2.45,-1.1) rectangle (2.45,1.1);
+\draw[marine,line width=.7pt,rounded corners=4pt,fill=white] (-.95,-.85) rectangle (1.85,.85);
+\draw[marine,line width=.6pt] (-1.35,-.95)--(-.95,-.68) (-1.35,.95)--(-.95,.68);
+\foreach \y/\s in {2.95/-1,-2.95/1} {\fill[bleu!20] (0,\y)--(-.58,{\y+\s*1.85})--(.58,{\y+\s*1.85})--cycle;\fill[marine] (-.2,{\y-.18}) rectangle (.2,{\y+.18});}
+\node[draw=marine,fill=bleu!20,circle,inner sep=2.6pt,line width=.7pt] at (.45,.36) {};\node[draw=marine,fill=bleu!20,circle,inner sep=2.6pt,line width=.7pt] at (.45,-.36) {};
+\draw[->,line width=1pt,color=doux] (-2.7,0)--(-4.5,0) node[left,font=\small,color=doux,align=right] {sens de\\la ligne};
+\foreach \y/\c/\t in {2.95/.2/{2 caméras, l'une au-dessus de l'autre},.36/.62/{2 caméras au-dessus},-2.95/.2/{2 caméras, l'une au-dessus de l'autre}} {\draw[doux,line width=.5pt] (\c,\y)--(4.2,\y) node[right,font=\small,color=encre] {\t};}
+\draw[orange!75!black,line width=.5pt] (3.6,-1.5)--(4.2,-1.5) node[right,font=\small,color=orange!75!black] {lumières diffuses};
+\end{tikzpicture}
+\caption{Le poste vu de dessus, avec six caméras fixes.}\end{figure}
+
+\subsection{La caméra conseillée}
+\begin{tcolorbox}[enhanced,colback=marine,colframe=marine,coltext=white,arc=3pt,left=14pt,right=14pt,top=11pt,bottom=11pt]
+{\titre\bfseries\fontsize{19}{22}\selectfont Basler ace 2, a2A5328-4gmBAS}\par\vspace{3pt}
+24,4 mégapixels, noir et blanc, obturateur global, réseau GigE
+\end{tcolorbox}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{45mm}L@{}}\toprule
+Image & \num{5328} × \num{4608} pixels, capteur Sony IMX540 de 1,2 pouce, pixels de \SI{2.74}{\micro\metre}\\
+Vitesse & 4,2 images par seconde\\
+Câble & Réseau, jusqu'à \SI{100}{m}. L'alimentation passe par le même câble (PoE, environ \SI{4}{W})\\
+Boîtier & \num{48.9} × 29 × \SI{29}{mm}, moins de \SI{100}{g}, monture C, IP30\\
+Prix catalogue & \num{2179} € hors taxes\\\bottomrule
+\end{tabularx}
+
+\textbf{Pourquoi elle.}
+\begin{itemize}
+\item \textbf{Noir et blanc} : chaque pixel mesure toute la lumière. Une caméra couleur devine deux couleurs sur trois et adoucit les rayures fines. Notre IA travaille justement en gris.
+\item \textbf{Obturateur global} : toute l'image est prise au même instant. Une voiture qui avance n'est pas déformée.
+\item \textbf{Pilote officiel dans le programme} : la station connaît toutes ses fonctions, essayées avec l'émulateur de Basler.
+\end{itemize}
+
+\subsection{Le reste du matériel}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{30mm}LR{24mm}@{}}\toprule
+\textbf{Pièce} & \textbf{Choix} & \textbf{Prix HT}\\\midrule
+Objectif & Basler C12-2524-25M : \SI{25}{mm}, 25 mégapixels, F2,4 à F16, pour capteur 1,2 pouce & \num{299} €\\
+Caméra et objectif & Un point de vue complet & \num{2478} €\\
+Six points de vue & Sans la lumière, le réseau et l'ordinateur & \num{14868} €\\\midrule
+Lumière blanche & Grandes barres LED diffuses. Une grande lumière douce fait peu de reflets & devis\\
+Ultraviolet & Barres LED \SI{365}{nm}, pour la colle, les reprises et les micro-rayures & devis\\
+Milieu poussiéreux & Autre caméra : Lucid Triton2 TRT245S-M, IP67, jusqu'à \SI{55}{\celsius} & devis\\
+Ordinateur & Un PC normal avec \SI{16}{Go} de mémoire. Une carte NVIDIA est utile, pas nécessaire & selon le parc\\\bottomrule
+\end{tabularx}
+
+{\small\color{doux}Prix publics vus en décembre 2026, à confirmer par un devis.}
+
+\subsection{Les autres caméras}
+La station accepte aussi les webcams, les caméras USB, les caméras GigE Vision et USB3 Vision de toutes marques, les pilotes GenTL, les caméras de réseau ONVIF et RTSP, et les téléphones. Elle les cherche toute seule, puis montre les fonctions de chacune : pose, gain, zoom, zone, déclenchement.
+% ---------------------------------------------------------------- 4
+\chapitre{L'intelligence artificielle}
+\subsection{Le réseau}
+L'IA est un \textbf{Faster R-CNN} avec un dos \textbf{MobileNetV3-Large} et une \textbf{pyramide de caractéristiques} (FPN). C'est un bon choix pour un atelier : il donne la place et le nom de chaque défaut, et il est assez léger pour un processeur.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm]
+\node[boite] (i) {Image\\en gris};
+\node[plein,right=of i] (d) {MobileNetV3\\{\footnotesize voit les formes}};
+\node[plein,right=of d] (f) {Pyramide FPN\\{\footnotesize petit et grand}};
+\node[boite,right=of f] (r) {RPN\\{\footnotesize où regarder ?}};
+\node[boite,right=of r] (t) {Tête\\{\footnotesize quel défaut ?}};
+\node[alerte,right=of t] (o) {Rayure\\87\,\%};
+\foreach \a/\b in {i/d,d/f,f/r,r/t,t/o} \draw[fleche] (\a)--(\b);
+\end{tikzpicture}
+\caption{Du pixel au nom du défaut. Le pourcentage est donné comme exemple.}\end{figure}
+
+\subsection{Quatre regards sur la même image}
+Une rayure de cinq pixels disparaît si on réduit une photo de 24 mégapixels à la taille du réseau. La station regarde donc quatre fois :
+\begin{enumerate}
+\item \textbf{l'ensemble}, pour les grands défauts ;
+\item \textbf{des carreaux à pleine taille}, qui se recouvrent de 160 pixels : 16 carreaux pour 24 mégapixels ;
+\item \textbf{les mêmes carreaux agrandis deux fois}, pour les petits défauts ;
+\item \textbf{les points isolés}, avec un petit réseau spécial, pour les défauts de quelques pixels.
+\end{enumerate}
+Ensuite, chaque doute est découpé, agrandi, et montré \textbf{seul} à l'IA. C'est ce qu'un inspecteur fait quand il s'approche.
+
+\subsection{Comment elle a appris}
+\begin{tabularx}{\linewidth}{@{}LR{33mm}@{}}\toprule
+\textbf{Ce qu'elle a vu} & \textbf{Quantité}\\\midrule
+Vraies photos : voitures, tôles, avions, panneaux laqués, objets sans défaut & \num{2324} photos\\
+dont photos de l'atelier & 14 photos\\
+Défauts dessinés par ordinateur : lumière, angle, couleur et taille changent à chaque fois & en continu\\\bottomrule
+\end{tabularx}
+
+Les photos sont séparées en trois groupes, sans mélange : \textbf{apprendre}, \textbf{régler}, et \textbf{passer l'examen}. Les photos d'une même pièce restent dans le même groupe. Les chiffres de ce dossier viennent seulement du groupe d'examen.
+
+\begin{cle}\textbf{Elle peut continuer d'apprendre.} L'administrateur entoure des défauts sur ses propres photos (20 au minimum, 300 conseillées). La station s'entraîne, passe un examen, et garde la nouvelle IA seulement si elle n'est pas moins bonne que l'ancienne.\end{cle}
+% ---------------------------------------------------------------- 5
+\chapitre{Les mathématiques}
+Chaque formule de ce chapitre est dans le programme. Le fichier est indiqué à droite du titre.
+
+\subsection[Trouver un défaut]{Trouver un défaut \hfill\fichier{photos.py}}
+Le réseau apprend quatre choses à la fois : où regarder, avec quel cadre, quel défaut, et le cadre final. L'erreur à réduire est leur somme :
+\begin{formule}\[\mathcal L=\underbrace{\mathcal L^{\text{rpn}}_{\text{cls}}+\mathcal L^{\text{rpn}}_{\text{reg}}}_{\text{où regarder}}+\underbrace{\mathcal L_{\text{cls}}+\mathcal L_{\text{reg}}}_{\text{quel défaut, quel cadre}}\qquad\text{avec}\qquad \mathcal L_{\text{cls}}=-\ln p_{\text{vrai}}\]\end{formule}
+Un cadre $(x,y,w,h)$ s'écrit par rapport à un cadre de départ $(x_a,y_a,w_a,h_a)$. Le réseau apprend ainsi des écarts, qui ne dépendent pas de la taille :
+\begin{formule}\[t_x=\frac{x-x_a}{w_a}\qquad t_y=\frac{y-y_a}{h_a}\qquad t_w=\ln\frac{w}{w_a}\qquad t_h=\ln\frac{h}{h_a}\]\end{formule}
+Deux cadres qui se recouvrent trop montrent le même défaut. On garde le plus sûr :
+\begin{formule}\[\mathrm{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|}\qquad\text{même défaut si }\ \mathrm{IoU}>0{,}4\]\end{formule}
+
+\subsection[Regarder de plus près]{Regarder de plus près \hfill\fichier{photos.py}}
+Un doute de note $s$ est agrandi et montré seul à l'IA, qui donne une nouvelle note $s'$ :
+\begin{formule}\[\hat s=\max\!\left(\frac{s+s'}2,\ 0{,}9\,s\right)\qquad\text{défaut si }\ \hat s\ge 0{,}5\]\end{formule}
+\begin{exemple}Un doute à 0,42 devient très net de près (0,90) : $\hat s=0{,}66$, c'est un défaut. Un doute à 0,55 ne se voit plus de près (0,10) : $\hat s=0{,}495$, il est écarté.\end{exemple}
+
+\subsection[Les défauts minuscules]{Les défauts minuscules \hfill\fichier{points.py}}
+On enlève le fond avec une médiane sur 41 pixels, puis on garde ce qui dépasse nettement le grain de la surface :
+\begin{formule}\[e=\bigl|I-\operatorname{med}_{41}(I)\bigr|\qquad G_{0,8}*e>\max\bigl(10,\ 5\times1{,}4826\,\operatorname{med}(e)+3\bigr)\]\end{formule}
+Le facteur 1,4826 transforme un écart médian en écart type, pour un bruit normal. Le petit réseau donne ensuite sa note $p$, et l'IA regarde le point à deux distances, avec une note moyenne $\bar q$ :
+\begin{formule}\[S=p^{\,0,65}\cdot\bar q^{\ 0,35}\qquad\text{défaut si }\ S\ge0{,}45\quad(0{,}65\text{ s'il ressemble à un reflet})\]\end{formule}
+\begin{exemple}Avec $p=0{,}80$ et $\bar q=0{,}50$, on trouve $S=0{,}865\times0{,}785=0{,}68$. C'est un défaut, même s'il ressemble à un reflet.\end{exemple}
+
+\subsection[Reconnaître un reflet]{Reconnaître un reflet \hfill\fichier{suivi.py}}
+Un vrai défaut est collé à la pièce. Un reflet dépend de la lampe, qui ne bouge pas : il \textbf{glisse} sur la tôle.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=10mm,y=10mm]
+\foreach \X/\t in {0/{Vrai défaut},7.4/{Reflet}} {\begin{scope}[shift={(\X,0)}]
+\fill[marine!8,draw=marine!45,rounded corners=4pt,dashed] (0,0) rectangle (3.4,1.7);\fill[marine!16,draw=marine,rounded corners=4pt] (1.7,.35) rectangle (5.1,2.05);
+\foreach \a/\b in {.5/.3,2.9/.35,.45/1.4,2.95/1.35} {\fill[marine!45] (\a,\b) circle (1.4pt);\fill[marine] ({\a+1.7},{\b+.35}) circle (1.7pt);}
+\node[font=\small\bfseries,color=marine] at (2.55,2.45) {\t};\end{scope}}
+\fill[rouge!40] (1.5,.85) circle (3pt);\fill[rouge] (3.2,1.2) circle (3.4pt);\draw[fleche,draw=rouge] (1.62,.88)--(3.05,1.17);\node[font=\footnotesize,color=rouge] at (3.55,1.55) {il suit la pièce};
+\begin{scope}[shift={(7.4,0)}]\fill[orange!45] (1.95,.95) circle (3pt);\fill[orange] (2.2,1.05) circle (3.4pt);\draw[orange!70!black,dashed,line width=.7pt] (3.65,1.3) circle (3.4pt);\draw[<->,>={Stealth[length=4pt]},orange!75!black,line width=.8pt] (2.36,1.08)--(3.5,1.28);\node[font=\footnotesize,color=orange!70!black] at (3.05,1.72) {il glisse};\end{scope}
+\end{tikzpicture}
+\caption{La pièce avance. Le défaut avance avec elle, le reflet reste en arrière.}\end{figure}
+
+Des repères autour du défaut donnent le mouvement $M_t$ de la pièce (flot optique de Lucas et Kanade, puis RANSAC). On compare la place attendue $M_t\,\mathbf p$ et la place mesurée $\mathbf q_t$. Les écarts s'additionnent, et les anciens s'oublient peu à peu :
+\begin{formule}\[\mathbf g_t=e^{-\delta_t/40}\,\mathbf g_{t-1}+\bigl(\mathbf q_t-M_t\,\mathbf p_{t-1}\bigr)\qquad r_t=e^{-\delta_t/40}\,r_{t-1}+\delta_t\]\[\text{reflet si}\quad\lVert\mathbf g_t\rVert>5+0{,}12\,r_t\]\end{formule}
+$\delta_t$ est le pas de la pièce entre deux images, en pixels d'une image réduite à 720 pixels de large. Le terme $0{,}12\,r_t$ pardonne les petites erreurs de mesure, qui grandissent avec le chemin.
+
+\subsection[Révéler l'ultraviolet]{Révéler l'ultraviolet \hfill\fichier{uv.py}}
+Sous une lampe UV, l'image est sombre, d'une seule couleur, et bruitée. La couleur la plus lumineuse compte le plus. On enlève ensuite le fond $F$ de la lampe, et on monte le contraste jusqu'à la limite du bruit $\hat\sigma$ :
+\begin{formule}\[G=\sum_c\frac{\bar I_c^{\,2}}{\sum_k\bar I_k^{\,2}}\,I_c\qquad I'=118+k\,(G-F)\qquad k=\min\!\left(9,\ \max\!\left(1,\ \frac{3{,}2}{\hat\sigma}\right)\right)\]\end{formule}
+Le bruit se mesure avec le laplacien, qui efface les surfaces lisses. Son gain est $\sqrt{4^2+4\times1^2}=\sqrt{20}$ :
+\begin{formule}\[\hat\sigma=\frac{1{,}4826}{\sqrt{20}}\ \operatorname{med}\bigl|\nabla^2G\bigr|\]\end{formule}
+
+\begin{figure}[H]
+\begin{minipage}{.325\linewidth}\includegraphics[width=\linewidth]{images/uv-1.jpg}\end{minipage}\hfill\begin{minipage}{.325\linewidth}\includegraphics[width=\linewidth]{images/uv-2.jpg}\end{minipage}\hfill\begin{minipage}{.325\linewidth}\includegraphics[width=\linewidth]{images/uv-3.jpg}\end{minipage}
+\caption{Une plaque rayée en lumière blanche, la même sous une lampe UV \textbf{imitée par calcul}, puis l'image révélée. Les deux rayures, presque invisibles au milieu, ressortent à droite.}\end{figure}
+
+\subsection[Voir une bosse avec des bandes de lumière]{Voir une bosse avec des bandes de lumière \hfill\fichier{detection.py}}
+Une bosse ne change pas la couleur de la tôle, elle change sa \textbf{pente}. Un écran affiche des bandes de période $P$, à la distance $D$. Une pente $\Delta\theta$ dévie le reflet du double, et décale la phase des bandes :
+\begin{formule}\[\Delta\varphi=\frac{2\pi}{P}\cdot2D\,\Delta\theta\]\end{formule}
+\begin{exemple}Avec des bandes de \SI{20}{mm} vues à \SI{1.5}{m}, une pente d'un millième de radian décale les bandes de \SI{3}{mm}, soit \SI{0.94}{rad} ou \SI{54}{\degree}. Une bosse invisible à l'œil devient facile à mesurer.\end{exemple}
+Le programme transforme les bandes en une onde complexe $z$ et la compare à celle des voitures sans défaut, $z_0$. La deuxième étape enlève les écarts lents, qui viennent de la position de la voiture :
+\begin{formule}\[u=G_4*(z\,\overline{z_0})\qquad\Delta\varphi=\arg\bigl(u\cdot\overline{G_{45}*u}\bigr)\qquad Z=\frac{x-\mu}{\sigma+\sigma_0}\]\end{formule}
+$Z$ compare chaque point $x$ aux voitures bonnes, de moyenne $\mu$ et de dispersion $\sigma$. Avant cela, la photo est recalée sur la référence. Si la corrélation est sous 0,80, la réponse est «~À vérifier~», jamais «~OK~».
+
+\subsection{Choisir la caméra : l'optique}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=10mm,y=10mm]
+\fill[marine] (0,-.45) rectangle (.14,.45);\node[font=\small,below,align=center] at (.07,-.5) {capteur\\pixel $p$};
+\draw[marine,line width=1.1pt,fill=bleu!18] (1.7,-.8) to[bend left=22] (1.7,.8) to[bend left=22] cycle;\node[font=\small,below] at (1.7,-.85) {objectif $f$};
+\fill[doux!35] (10,-2) rectangle (10.18,2);\node[font=\small,below,align=center] at (10.1,-2.05) {tôle, $r$ par pixel};
+\draw[bleu,line width=.8pt] (.14,.45)--(1.7,0)--(10,-1.85) (.14,-.45)--(1.7,0)--(10,1.85);\draw[doux!60,dashed] (.14,0)--(10,0);
+\draw[<->,>={Stealth[length=5pt]},doux] (1.7,1.35)--node[above,font=\small]{distance $d$}(10,1.35+.75-.75);
+\end{tikzpicture}
+\caption{Un pixel du capteur voit un petit carré de tôle, de côté $r$.}\end{figure}
+\begin{formule}\[r=p\,\frac{d-f}{f}\qquad\Longleftrightarrow\qquad d=f\left(1+\frac rp\right)\]\end{formule}
+La profondeur nette $\mathrm{PdC}$ dépend de l'ouverture $N$ et du grandissement $m=p/r$. Le temps de pose maximum $t_{\max}$ dépend de la vitesse $v$ de la voiture :
+\begin{formule}\[\mathrm{PdC}\approx\frac{2\,N\,p\,(1+m)}{m^2}\qquad t_{\max}=\frac rv\]\end{formule}
+Avec la caméra conseillée ($p=\SI{2.74}{\micro\metre}$) et l'objectif de \SI{25}{mm}, à F5,6 :
+
+\begin{tabularx}{\linewidth}{@{}LLLLL@{}}\toprule
+\textbf{Finesse} $r$ & \textbf{Distance} $d$ & \textbf{Champ vu} & \textbf{Zone nette} & \textbf{Défaut visible}\\\midrule
+\SI{0.2}{mm} & \SI{1.85}{m} & \num{1066} × \SI{922}{mm} & \SI{165}{mm} & 1 à \SI{1.6}{mm}\\
+\SI{0.1}{mm} & \SI{0.94}{m} & 533 × \SI{461}{mm} & \SI{42}{mm} & 0,5 à \SI{0.8}{mm}\\\bottomrule
+\end{tabularx}
+
+Le défaut visible est compté à 5 à 8 pixels, d'après les mesures du chapitre suivant. À \SI{0.1}{m/s}, la pose doit rester sous \SI{2}{ms} pour une finesse de \SI{0.2}{mm}.
+
+\subsection[L'image est-elle nette ?]{L'image est-elle nette ? \hfill\fichier{direct.py}}
+On compare les bords de l'image à ceux de la même image floutée. $Q_{99,7}$ est la valeur que 0,3\,\% des points dépassent :
+\begin{formule}\[\mathcal N=\frac{Q_{99,7}\bigl(|\partial_x(G_{0,8}*I)|+|\partial_y(G_{0,8}*I)|\bigr)}{Q_{99,7}\bigl(|\partial_x(G_{2,4}*I)|+|\partial_y(G_{2,4}*I)|\bigr)}\]\end{formule}
+Une image nette donne environ 2. Sous 1,4, la station demande de régler l'objectif ou de ralentir.
+% ---------------------------------------------------------------- 6
+\chapitre{Les preuves}
+\subsection{L'examen}
+L'IA a passé un examen sur des photos \textbf{jamais apprises}, qui n'ont pas servi non plus à la régler. Les panneaux laqués sont en bois : ils montrent bien les petits défauts de laque, mais ce ne sont pas des tôles de voiture.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[xbar,width=.80\linewidth,height=66mm,xmin=0,xmax=118,bar width=12pt,axis lines=left,axis line style={draw=none},tick style={draw=none},xmajorgrids,grid style={trait},xtick={0,25,50,75,100},xticklabel={\pgfmathprintnumber{\tick}\,\%},y dir=reverse,ytick={1,2,3,4,5},yticklabels={Panneaux laqués,Rayures sur téléphones,Tôles abîmées,Voitures abîmées,Avions},tick label style={font=\small},every y tick label/.append style={color=encre},enlarge y limits=.14]
+\addplot[fill=bleu,draw=none] coordinates {(88.5,1)(80.5,2)(71.3,3)(54.4,4)(48.9,5)};
+\node[anchor=west,font=\small] at (axis cs:89.1,1) {\textbf{88\,\%}\ \ {\color{doux}\num{138} sur \num{156}}};
+\node[anchor=west,font=\small] at (axis cs:81.1,2) {\textbf{80\,\%}\ \ {\color{doux}\num{99} sur \num{123}}};
+\node[anchor=west,font=\small] at (axis cs:71.9,3) {\textbf{71\,\%}\ \ {\color{doux}\num{67} sur \num{94}}};
+\node[anchor=west,font=\small] at (axis cs:55.0,4) {\textbf{54\,\%}\ \ {\color{doux}\num{689} sur \num{1266}}};
+\node[anchor=west,font=\small] at (axis cs:49.5,5) {\textbf{49\,\%}\ \ {\color{doux}\num{23} sur \num{47}}};
+\end{axis}\end{tikzpicture}
+\caption{Part des défauts notés sur les photos que l'IA a trouvés.}\end{figure}
+
+\begin{formule}\[\text{rappel}=\frac{\text{trouvés}}{\text{notés}}\qquad\text{précision}=\frac{\text{trouvés}}{\text{trouvés}+\text{carrés en trop}}\]\end{formule}
+
+\begin{tabularx}{\linewidth}{@{}LR{15mm}R{25mm}R{15mm}R{29mm}R{17mm}@{}}\toprule
+\textbf{Photos} & \textbf{Nombre} & \textbf{Trouvés} & \textbf{En trop} & \textbf{Rappel} & \textbf{Précision}\\\midrule
+Panneaux laqués & 64 & \num{138} sur \num{156} & 1 & \textbf{88\,\%} (82 à 93) & 99\,\%\\
+Rayures sur téléphones & 100 & \num{99} sur \num{123} & 43 & \textbf{80\,\%} (73 à 87) & 70\,\%\\
+Tôles abîmées & 73 & \num{67} sur \num{94} & 12 & \textbf{71\,\%} (61 à 79) & 85\,\%\\
+Voitures abîmées & 121 & \num{689} sur \num{1266} & 140 & \textbf{54\,\%} (52 à 57) & 83\,\%\\
+Avions & 45 & \num{23} sur \num{47} & 213 & \textbf{49\,\%} (35 à 63) & 10\,\%\\\bottomrule
+\end{tabularx}
+
+{\small\color{doux}Entre parenthèses : intervalle de confiance à 95\,\% (Wilson), calculé comme si les défauts étaient indépendants. Sur 177 photos ordinaires sans défaut : 11 carrés en trop, sur 10 photos.}
+
+\clearpage\subsection{Sur de vraies photos}
+Voici ce que l'IA livrée répond sur des photos d'examen. \textcolor{rouge}{\rule{7pt}{7pt}}~\textbf{Rouge} : trouvé par l'IA. \textcolor{jaune}{\rule{7pt}{7pt}}~\textbf{Jaune} : noté sur la photo, mais \textbf{manqué} par l'IA.
+\begin{figure}[H]
+\includegraphics[width=.495\linewidth]{images/voiture-1.jpg}\hfill \includegraphics[width=.495\linewidth]{images/voiture-2.jpg}
+
+\vspace{3pt}
+\includegraphics[width=.495\linewidth]{images/voiture-3.jpg}\hfill \includegraphics[width=.495\linewidth]{images/voiture-4.jpg}
+\caption{Quatre voitures jamais apprises. En bas à droite, un échec complet : l'IA n'a rien trouvé sur ce pare-chocs abîmé. Photos : Car Parts and Car Damages, licence MIT.}\end{figure}
+\begin{figure}[H]
+\includegraphics[width=.243\linewidth]{images/plaque-1.jpg}\hfill \includegraphics[width=.243\linewidth]{images/plaque-2.jpg}\hfill \includegraphics[width=.243\linewidth]{images/plaque-3.jpg}\hfill \includegraphics[width=.243\linewidth]{images/plaque-4.jpg}
+\caption{Quatre panneaux laqués jamais appris. À gauche, deux rayures à peine visibles. Photos : N. Jia et al., 2025, licence CC BY 4.0, recadrées et annotées.}\end{figure}
+
+\clearpage\subsection{Le plus petit défaut visible}
+Des défauts de taille connue sont dessinés sur de vraies photos de peinture propre : 48 par taille.
+\begin{figure}[H]\centering
+\begin{tikzpicture}\begin{axis}[width=.94\linewidth,height=66mm,xmin=2.6,xmax=11.6,ymin=0,ymax=106,axis lines=left,axis line style={trait},tick style={draw=none},ymajorgrids,grid style={trait},xtick={3,...,10},ytick={0,25,50,75,100},yticklabel={\pgfmathprintnumber{\tick}\,\%},xlabel={Taille du défaut, en pixels},label style={font=\small,color=doux},tick label style={font=\small},legend style={draw=none,font=\small,at={(0,1.04)},anchor=south west,legend columns=3,/tikz/every even column/.append style={column sep=9pt}},legend cell align=left,every axis plot/.append style={line width=1.3pt,mark=*,mark size=2.3pt}]
+\addplot[bleu] coordinates {(3,70.8)(4,93.8)(5,100)};\addlegendentry{Trou sombre}
+\addplot[orange] coordinates {(4,70.8)(5,83.3)(6,93.8)(8,100)};\addlegendentry{Éclat clair}
+\addplot[vert] coordinates {(4,47.9)(6,85.4)(8,95.8)(10,100)};\addlegendentry{Trou pâle}
+\node[font=\footnotesize,anchor=south east] at (axis cs:2.97,71) {};\node[font=\footnotesize,anchor=north west] at (axis cs:4.1,48) {48\,\%};\node[font=\footnotesize,anchor=north west] at (axis cs:4.1,70.8) {71\,\%};\node[font=\footnotesize,anchor=north west] at (axis cs:3.05,69.5) {71\,\%};\node[font=\footnotesize,anchor=north west] at (axis cs:6.1,85) {85\,\%};
+\end{axis}\end{tikzpicture}
+\caption{Part des défauts vus selon leur taille. Au-delà de 5 à 8 pixels, presque tout est vu.}\end{figure}
+
+\subsection{La vitesse}
+Mesures sur un ordinateur portable (Intel i7-13650HX, NVIDIA RTX 4050) :
+
+\begin{tabularx}{\linewidth}{@{}LR{37mm}R{37mm}@{}}\toprule
+\textbf{Image} & \textbf{Avec la carte} & \textbf{Sans carte}\\\midrule
+\num{1920} × \num{1080}, recherche complète & \SI{0.2}{s} & \SI{0.6}{s}\\
+24 mégapixels, premier regard & \SI{0.6}{s} & \SI{1.2}{s}\\
+24 mégapixels, recherche complète & \SI{2.2}{s} & \SI{8.0}{s}\\\bottomrule
+\end{tabularx}
+
+\subsection{La solidité}
+Le programme contient \textbf{119 essais automatiques} : les règles de l'IA, le suivi, les reflets, l'ultraviolet, le badge, l'historique, les caméras, le réseau et la liaison avec l'usine. Ils se relancent avec une seule commande :
+
+{\small\texttt{python -m unittest discover -s tests -t .}}
+
+Le programme d'installation a aussi été essayé dans un dossier neuf : il s'installe sans internet, ouvre la station, et la relance tout seul si elle s'arrête brutalement.
+% ---------------------------------------------------------------- 7
+\chapitre{Les limites et la suite}
+\subsection{Ce que la station ne sait pas encore bien faire}
+\begin{itemize}
+\item \textbf{Carrosserie de la ligne} : le meilleur résultat, 88\,\%, vient de panneaux de bois laqués. Il reste à le mesurer sur des tôles peintes de l'usine.
+\item \textbf{Voitures très abîmées} : 54\,\% des défauts trouvés. Presque un sur deux est manqué.
+\item \textbf{Photos de l'atelier} : 14 seulement. C'est trop peu pour promettre un résultat sur la ligne.
+\item \textbf{Nom du défaut} : il est parfois faux. Sur les panneaux laqués, 112 des 138 défauts trouvés ont le bon nom.
+\item \textbf{Ultraviolet} : essayé sur des images imitées, pas encore avec une vraie lampe UV et sa caméra.
+\item \textbf{Caméras industrielles} : essayées avec l'émulateur de Basler et des caméras virtuelles. La caméra conseillée n'a pas encore été branchée.
+\item \textbf{Linux} : prévu, mais pas encore essayé sur une vraie machine.
+\end{itemize}
+\begin{cle}La station aide l'inspecteur, elle ne le remplace pas. Pendant l'essai, chaque voiture doit encore être contrôlée par une personne.\end{cle}
+
+\subsection{Les étapes proposées}
+\begin{tabularx}{\linewidth}{@{}p{8mm}p{43mm}L@{}}\toprule
+ & \textbf{Étape} & \textbf{But}\\\midrule
+1 & Une caméra, une lumière & Brancher la caméra conseillée sur un point de vue, et régler la distance et la pose.\\
+2 & 300 photos de la ligne & Entourer les défauts, entraîner l'IA, refaire l'examen sur les photos de l'usine.\\
+3 & Essai en double & Comparer, pendant deux semaines, les réponses de la station et celles de l'inspecteur.\\
+4 & Apprentissage continu & Chaque correction de l'inspecteur devient une leçon : un faux défaut ne revient plus.\\
+5 & Six points de vue & Couvrir toute la voiture, relier la station au système de l'usine.\\\bottomrule
+\end{tabularx}
+% ---------------------------------------------------------------- 8
+\chapitre{Sources et droits}
+\subsection{Photos d'entraînement et d'examen}
+\begin{itemize}
+\item Car Parts and Car Damages, Humans in the Loop et DrBimmer, licence MIT.\newline\href{https://huggingface.co/datasets/DrBimmer/car-parts-and-damage-dataset}{huggingface.co/datasets/DrBimmer}
+\item Metal Surface Defect v1, rltjr, licence CC BY 4.0, noms des défauts adaptés.\newline\href{https://huggingface.co/datasets/rltjr/metal-surface-defect-v1}{huggingface.co/datasets/rltjr}
+\item AUDID-Public, X. Yu, 2026, licence CC BY 4.0.\newline\href{https://doi.org/10.5281/zenodo.24829138}{doi.org/10.5281/zenodo.24829138}
+\item Water-Based Coated Wood Products, N. Jia, K. Chen, C. Liu, N. Wang, 2025, licence CC BY 4.0, noms des défauts adaptés.\newline\href{https://doi.org/10.5281/zenodo.15679291}{doi.org/10.5281/zenodo.15679291}
+\item Open Images V7, photos sous licence CC BY 2.0.\newline\href{https://storage.googleapis.com/openimages/web/index.html}{storage.googleapis.com/openimages}
+\end{itemize}
+\subsection{Méthodes}
+\begin{itemize}
+\item S. Ren, K. He, R. Girshick, J. Sun, \emph{Faster R-CNN}, 2015.
+\item T.-Y. Lin et al., \emph{Feature Pyramid Networks for Object Detection}, 2017.
+\item A. Howard et al., \emph{Searching for MobileNetV3}, 2019.
+\item B. Lucas, T. Kanade, \emph{An Iterative Image Registration Technique}, 1981.
+\item G. Evangelidis, E. Psarakis, \emph{Parametric Image Alignment Using Enhanced Correlation Coefficient Maximization}, 2008.
+\end{itemize}
+\subsection{Matériel}
+Fiche de la caméra : \href{https://docs.baslerweb.com/a2a5328-4gmbas}{docs.baslerweb.com/a2a5328-4gmbas}. Prix : boutique de Basler, décembre 2026.
+
+\subsection{Marques}
+La voiture de ce dossier est une image de synthèse faite pour ce projet, inspirée du Fiat Grizzly. Fiat, Basler, Lucid, NVIDIA, Intel et les autres noms cités sont des marques de leurs propriétaires. Ce projet n'est pas un produit officiel de ces entreprises.
+
+Le code : \href{https://github.com/REDAOUZIDANE/ML-Detcting}{github.com/REDAOUZIDANE/ML-Detcting}
+\end{document}

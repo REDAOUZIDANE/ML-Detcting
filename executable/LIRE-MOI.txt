@@ -17,11 +17,12 @@ Aucune carte graphique n'est nécessaire.
 
 Windows interdit les programmes non signés dans votre entreprise ? Double-cliquer sur composants\DEMARRER-SANS-EXE.bat : il fait la même chose.
 
-LINUX (Ubuntu 22.04 ou plus récent, Debian 12 ou plus récent, 64 bits)
+LINUX (Ubuntu 24.04 ou plus récent, 64 bits)
 Ouvrir un terminal dans le dossier extrait, puis taper :  bash installer-linux.sh
-Il installe tout sans internet, ajoute VisioCaisse au menu des applications, puis ouvre la station.
+Il télécharge ce qu'il lui faut (internet nécessaire), puis la station démarre avec l'ordinateur.
+Cette installation n'a pas encore été essayée sur un vrai ordinateur Linux.
 
-CHANGER D'ORDINATEUR
+CHANGER D'ORDINATEUR (WINDOWS)
 Copier tout le dossier VisioCaisse. Les comptes, les réglages, les photos et les vidéos sont dans « mes-donnees » : ils viennent avec lui.
 
 Le mode d'emploi complet : station\LISEZMOI.md

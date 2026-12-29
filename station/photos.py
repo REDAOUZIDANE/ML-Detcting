@@ -130,6 +130,14 @@ def entrainer(base, dire, avancer):
         changer_carte(None); shutil.rmtree(t, ignore_errors=True)
 
 # ---------- recherche ----------
+def preparer():
+    """Dès l'ouverture, en arrière-plan : charge l'IA et lui montre une image d'essai. Le premier START répond alors tout de suite."""
+    try:
+        if not active(): return
+        import torch, torchvision  # le plus long : sans bloquer les pages
+        g = np.full((1440, 2560), 128, np.uint8); [cv2.circle(g, (300 * k, 200 * k), 3, 20, -1) for k in range(1, 7)]; cv2.line(g, (1500, 300), (1900, 420), 40, 3); chercher(g, seuil())
+    except Exception: pass  # la recherche dira elle-même ce qui ne va pas
+
 def _charger():
     global _reseau
     f = MODELE if version() else depart()[0]; ou = "cuda" if carte() else "cpu"; v = (str(f), f.stat().st_mtime_ns, ou)  # un nouveau modèle est pris tout de suite, sans relancer

@@ -17,6 +17,7 @@ if __name__ == "__main__":
             sys.stdin.read(); s.should_exit = True; time.sleep(9); os._exit(0)
         threading.Thread(target=attendre, daemon=True).start()
     OUVERTURE.lancer()
+    import photos; threading.Timer(1, photos.preparer).start()
     try: s.run()
     except KeyboardInterrupt: pass
     fermer()

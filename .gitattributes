@@ -1,0 +1,6 @@
+# Windows start files keep Windows line endings, even in a ZIP
+*.bat -text
+*.sh text eol=lf
+*.pt binary
+*.onnx binary
+*.stl text eol=lf

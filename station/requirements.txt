@@ -1,0 +1,13 @@
+opencv-python
+numpy
+fastapi
+uvicorn
+pypylon
+cv2-enumerate-cameras
+openpyxl
+zxing-cpp
+viva-genicam
+openvino
+harvesters
+segno
+cryptography

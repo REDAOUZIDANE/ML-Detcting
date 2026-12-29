@@ -1,0 +1,27 @@
+VISIOCAISSE
+Contrôle des défauts de carrosserie - par Reda OUZIDANE
+
+WINDOWS (10 ou 11, 64 bits)
+1. Clic droit sur le fichier ZIP, puis « Extraire tout ». Garder le dossier extrait à un endroit fixe, par exemple le bureau.
+2. Dans le dossier extrait, double-cliquer sur VisioCaisse (VisioCaisse.exe).
+   La première fois, il installe tout seul ce qu'il lui faut : 1 à 4 minutes, sans internet et sans droits d'administrateur.
+   Ensuite, il ouvre la station et pose son icône sur le bureau.
+   Si Windows affiche « Windows a protégé votre ordinateur » : Informations complémentaires, puis Exécuter quand même.
+3. Une ancienne station est sur cet ordinateur ? VisioCaisse propose de reprendre ses comptes, ses réglages, ses photos et ses vidéos.
+   Sinon, créer le compte administrateur dans la page qui s'ouvre.
+4. Brancher les caméras : la station les trouve toute seule. Caméra du réseau ou téléphone : Réglages, Caméras.
+
+Fermer la fenêtre VisioCaisse n'arrête pas la station : elle reste près de l'horloge. Pour l'arrêter : bouton Arrêter.
+Dans « Plus » : démarrer avec Windows, autoriser le réseau, accélérer avec une carte NVIDIA, réparer, voir le journal.
+Aucune carte graphique n'est nécessaire.
+
+Windows interdit les programmes non signés dans votre entreprise ? Double-cliquer sur composants\DEMARRER-SANS-EXE.bat : il fait la même chose.
+
+LINUX (Ubuntu 22.04 ou plus récent, Debian 12 ou plus récent, 64 bits)
+Ouvrir un terminal dans le dossier extrait, puis taper :  bash installer-linux.sh
+Il installe tout sans internet, ajoute VisioCaisse au menu des applications, puis ouvre la station.
+
+CHANGER D'ORDINATEUR
+Copier tout le dossier VisioCaisse. Les comptes, les réglages, les photos et les vidéos sont dans « mes-donnees » : ils viennent avec lui.
+
+Le mode d'emploi complet : station\LISEZMOI.md

@@ -1,0 +1,15 @@
+[Unit]
+Description=Station Caisse
+After=network.target
+
+[Service]
+User=UTILISATEUR
+WorkingDirectory=DOSSIER
+ExecStart=DOSSIER/env/bin/python main.py --sans-navigateur
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

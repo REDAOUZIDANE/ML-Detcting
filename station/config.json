@@ -1,0 +1,43 @@
+{
+  "nom": "VisioCaisse",
+  "eclairage": "lampes",
+  "camera_auto": true,
+  "cameras": {},
+  "choix": [],
+  "tour_s": 0,
+  "rayon_m": 2.4,
+  "demarrage_auto": false,
+  "video_images_s": 8,
+  "video_go": 50,
+  "adresse_ecoute": "127.0.0.1",
+  "port": 8080,
+  "modeles": [
+    "Modele 1",
+    "Modele 2"
+  ],
+  "couleurs": [
+    "Blanc",
+    "Gris",
+    "Noir"
+  ],
+  "zones": [
+    "Porte avant",
+    "Porte arriere",
+    "Aile"
+  ],
+  "camera": "usb",
+  "camera_id": "",
+  "telephone_url": "http://192.168.1.50:8080/photo.jpg",
+  "exposition_us": 10000,
+  "simulation_24mpx": false,
+  "mm_par_pixel": 0.34,
+  "objectif": "25 mm",
+  "distance_m": 3.1,
+  "lumiere": "LG 86 pouces",
+  "distance_lumiere_m": 1.5,
+  "pas_bandes_px": 48,
+  "attente_lumiere_s": 1.5,
+  "conservation_jours": 90,
+  "disque_alerte_go": 20,
+  "disque_minimum_go": 2
+}

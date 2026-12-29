@@ -1,0 +1,12 @@
+# never in the repository: user data, accounts, photos, environment
+station/donnees/
+station/env/
+station/outils/
+station/sauvegardes/
+mes-donnees/
+__pycache__/
+*.pyc
+*.tmp
+*.log
+node_modules/
+composants/

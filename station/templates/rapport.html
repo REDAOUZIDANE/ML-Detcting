@@ -1,0 +1,6 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rapport $numero</title><link rel="icon" href="/static/icone.svg"><link rel="stylesheet" href="/static/rapport.css"></head><body class="papier">
+<div class="outils"><button class="principal" id="imprimer">Imprimer ou enregistrer en PDF</button></div><article class="feuille">$simulation<header class="tete"><div><img class="logo" src="/static/logo.png" alt="Logo"><p>@NOM@, station de contrôle de la caisse</p><h1>Rapport d'inspection</h1><p class="vin">$numero</p></div><div class="tampon $classe">$decision</div></header>
+<dl class="fiche">$faits</dl><section class="raisons"><h2>Pourquoi cette décision</h2><ul>$raisons</ul></section>
+<section><h2>Défauts</h2><table><thead><tr><th>N°</th><th>Type</th><th class="n">Taille</th><th class="n">Position X / Y</th><th class="n">Force</th><th>Avis de l'IA</th></tr></thead><tbody>$lignes</tbody></table>$plans</section>
+<section><h2>Photos</h2>$photos</section><section class="bloc"><h2>Avis de l'inspecteur</h2>$avis</section><section class="bloc"><h2>Autres contrôles de cette voiture</h2><ul>$autres</ul></section><div class="signatures"><div>Inspecteur</div><div>Responsable qualité</div></div></article>
+<script src=/static/rapport.js></script></body></html>

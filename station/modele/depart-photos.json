@@ -1,0 +1,69 @@
+{
+ "nom": "legere",
+ "date": "2026-12-29",
+ "vraies_photos": 2324,
+ "atelier": 14,
+ "sources": [
+  "Car Parts and Car Damages (Humans in the Loop, DrBimmer), licence MIT : huggingface.co/datasets/DrBimmer/car-parts-and-damage-dataset",
+  "Metal Surface Defect v1 (rltjr, d'après MSDD-Prompt-Learning), licence CC BY 4.0, noms des défauts adaptés : huggingface.co/datasets/rltjr/metal-surface-defect-v1",
+  "AUDID-Public : An Anonymized Aircraft Surface Defect Dataset v1.0 (X. Yu, 2026), licence CC BY 4.0 : doi.org/10.5281/zenodo.24829138",
+  "Open Images V7, photos ordinaires sans défaut (voitures, intérieurs), photos sous licence CC BY 2.0 : storage.googleapis.com/openimages/web",
+  "A Public Image Dataset for Surface Defect Detection of Water-Based Coated Wood Products v1 (N. Jia, K. Chen, C. Liu, N. Wang, 2025), licence CC BY 4.0, noms des défauts adaptés : doi.org/10.5281/zenodo.15679291"
+ ],
+ "seuil": 0.5,
+ "examen": {
+  "atelier": {
+   "total": 10,
+   "vus": 8,
+   "en_trop": 3
+  },
+  "peinture": {
+   "total": 156,
+   "vus": 138,
+   "en_trop": 1,
+   "images": 64,
+   "sans_defaut": 0,
+   "dont_fausse_alarme": 0
+  },
+  "auto": {
+   "total": 1266,
+   "vus": 689,
+   "en_trop": 140,
+   "images": 121,
+   "sans_defaut": 0,
+   "dont_fausse_alarme": 0
+  },
+  "metal": {
+   "total": 94,
+   "vus": 67,
+   "en_trop": 12,
+   "images": 73,
+   "sans_defaut": 25,
+   "dont_fausse_alarme": 5
+  },
+  "avion": {
+   "total": 47,
+   "vus": 23,
+   "en_trop": 213,
+   "images": 45,
+   "sans_defaut": 0,
+   "dont_fausse_alarme": 0
+  },
+  "telephone": {
+   "total": 123,
+   "vus": 99,
+   "en_trop": 43,
+   "images": 100,
+   "sans_defaut": 53,
+   "dont_fausse_alarme": 17
+  },
+  "sain": {
+   "total": 0,
+   "vus": 0,
+   "en_trop": 11,
+   "images": 177,
+   "sans_defaut": 177,
+   "dont_fausse_alarme": 10
+  }
+ }
+}

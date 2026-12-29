@@ -1,0 +1,8 @@
+{
+  "name": "visiocaisse-interface",
+  "private": true,
+  "description": "Interface React de la station. AprÃ¨s un changement : npm install, puis npm run compiler",
+  "scripts": {"compiler": "esbuild main.jsx --bundle --minify --jsx=automatic --loader:.svg=text --target=es2022 --define:process.env.NODE_ENV='\"production\"' --legal-comments=none --outfile=../static/app.js"},
+  "dependencies": {"react": "19.3.1", "react-dom": "19.3.1"},
+  "devDependencies": {"esbuild": "0.28.2"}
+}
